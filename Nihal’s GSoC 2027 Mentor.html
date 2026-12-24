@@ -1,0 +1,125 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nihal’s GSoC 2027 Mentor</title>
+<meta name="claude:search" content="A GSoC 2027 Android mentor: a daily two-block checklist from a day-wise roadmap, plus a chat for debugging, issue triage, pull request review and proposal coaching.">
+<style>
+:root{color-scheme:light;--bg:#f6f7f4;--card:#fff;--ink:#17201b;--mut:#5d6b62;--line:#dde3dd;--acc:#17663a;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101512;--card:#1a211d;--ink:#e8eee9;--mut:#9aaa9f;--line:#2d3831;--acc:#6fd89a;--on:#06210f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101512;--card:#1a211d;--ink:#e8eee9;--mut:#9aaa9f;--line:#2d3831;--acc:#6fd89a;--on:#06210f}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}h1{font-size:1.3rem;margin:0}h2{font-size:1rem;margin:0 0 8px}
+small,.mut{color:var(--mut)}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+label{display:flex;gap:10px;margin:8px 0}input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+button,textarea,input[type=date]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}.go{background:var(--acc);color:var(--on);border:0}textarea{width:100%;min-height:90px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 0;border-bottom:1px solid var(--line)}.msg b{color:var(--acc);display:block}
+a{color:var(--acc)}
+:root:root:root{--bg:#f4f4f4;--card:rgba(255,255,255,.55);--ink:#0a0a0a;--mut:#404040;--line:rgba(255,255,255,.85);--acc:#0a0a0a;--on:#fff;--b1:#bdbdbd;--b2:#d6d6d6;--b3:#a8a8a8}
+@media(prefers-color-scheme:dark){:root:root:root:not([data-theme=light]){--bg:#050505;--card:rgba(255,255,255,.08);--ink:#fafafa;--mut:#c7c7c7;--line:rgba(255,255,255,.2);--acc:#fafafa;--on:#0a0a0a;--b1:#3a3a3a;--b2:#262626;--b3:#4a4a4a}}
+:root:root:root[data-theme=dark]{--bg:#050505;--card:rgba(255,255,255,.08);--ink:#fafafa;--mut:#c7c7c7;--line:rgba(255,255,255,.2);--acc:#fafafa;--on:#0a0a0a;--b1:#3a3a3a;--b2:#262626;--b3:#4a4a4a}
+body{background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 10%,var(--b1),transparent 45%),radial-gradient(circle at 90% 40%,var(--b2),transparent 45%),radial-gradient(circle at 25% 90%,var(--b3),transparent 50%)}
+section{background:var(--card);border:1px solid var(--line);border-radius:28px;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 10px 32px rgba(15,23,42,.18),inset 0 1px 1px var(--line),inset 0 -8px 20px rgba(255,255,255,.08)}
+button,textarea,input[type=date]{background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:inset 0 1px 1px var(--line),0 3px 10px rgba(15,23,42,.14)}textarea{border-radius:20px}
+button{transition:transform .15s}button:active{transform:scale(.95)}button:disabled{opacity:.5}
+.go{background:var(--acc);color:var(--on)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:8px 0}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(128,128,128,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(128,128,128,.16) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%)}
+h1{text-transform:uppercase;letter-spacing:.14em;font-weight:300}h2{letter-spacing:.06em;font-weight:500}
+section{background:linear-gradient(135deg,var(--line),transparent 35%,transparent 70%,var(--card)),var(--card);backdrop-filter:blur(30px) saturate(160%);box-shadow:0 18px 50px rgba(0,0,0,.22),0 0 0 1px rgba(128,128,128,.18),inset 0 1px 0 var(--line),inset 0 0 24px rgba(255,255,255,.08)}
+button{position:relative;overflow:hidden;padding:10px 18px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease}
+button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(160,160,160,.45),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+@media(hover:hover){button:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px var(--line),0 8px 22px rgba(0,0,0,.25),0 0 14px rgba(160,160,160,.45)}button:hover::after{left:130%}}
+button:active{transform:scale(.94)}button:active::after{left:130%}
+textarea,input[type=date]{transition:box-shadow .3s ease}textarea:focus,input[type=date]:focus{outline:none;box-shadow:0 0 0 2px var(--ink),0 0 20px rgba(160,160,160,.55)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button,button::after{transition:none}}
+</style>
+<main>
+<h1>GSoC 2027 Mentor</h1><small>AnkiDroid · 2 hours a day · proposals due 30 Mar, 11:30 pm IST</small>
+<section><div class="row"><h2 id="head" style="flex:1;margin:0"></h2><input type="date" id="date"></div>
+<div id="tasks"></div><small id="streak"></small></section>
+<section><h2>Ask your mentor</h2><div id="log"></div>
+<div class="row" id="quick"></div>
+<textarea id="q" placeholder="Paste an error, an issue, a PR description or a question"></textarea>
+<div class="row"><button class="go" id="send">Send</button><button id="stop">Stop</button><label><input type="checkbox" id="web">Search web</label><button id="clear">Clear chat</button></div>
+<small id="status"></small></section>
+<section><small><b>Your rule:</b> never paste AI-written code or proposal text. If you can’t explain a line, it doesn’t ship.</small></section>
+</main>
+<script>
+const R=`12-25|Install/verify Android Studio, SDK, emulator|Set up SSH and Git (user.name, user.email)
+12-26|Kotlin null safety, data classes, sealed types|Extension function and collection drills
+12-27|Coroutines and StateFlow basics|Structured concurrency and error handling
+12-28|Build a tiny Compose screen (state, lists)|Add navigation and verify UI state flow
+12-29|Fork and clone ankidroid/Anki-Android|Read CONTRIBUTING.md and the GSoC wiki
+12-30|First Gradle sync and debug build|Note SDK/NDK/memory fixes
+12-31|Run one unit/Robolectric test target|Bookmark the backup org repo
+01-01|Map Gradle modules (feature/*, widgets)|Record build times and shortcuts
+01-04|Read AI_POLICY.md and contribution rules|Join Discord/dev chat; observe tone
+01-07|Trace one flow end to end across classes|Draw its flow diagram
+01-11|Read 5 recently merged PRs|Note commit style, lint and review patterns
+01-15|Clone the backup org repo|Verify its build and test commands
+01-19|Filter recent, uncontested good first issues|Shortlist 3 realistic tickets
+01-25|Reproduce 2 bugs on emulator/device|Capture steps, logs, screenshots
+02-01|Implement fix #1 on a clean branch|Run lint and unit/Robolectric tests
+02-05|Open PR #1 with before/after media|Respond to review within 24 hours
+02-09|Post a short intro with PR/code context|Ask one code-backed question
+02-14|Address all PR #1 review comments|Pick up issue #2 (UI, test or docs)
+02-18|Check the official GSoC 2027 org list|Confirm AnkiDroid and backup status
+02-22|Implement and open PR #2 with tests|Read the 2027 project ideas
+02-26|Draft a 1-page tech note on your idea|Share early scope questions with mentors
+03-01|Choose 90h, 175h or 350h scope|List exact Android APIs and modules
+03-06|Ship PR #3 or polish open PRs|Collect links to merged/active PRs
+03-11|Write a week-by-week delivery plan|Add edge cases, tests, fallback scope
+03-16|Write the proposal in your own words|Request mentor feedback
+03-21|Refine architecture and risks|Tighten timeline from mentor notes
+03-26|Proofread; verify every link and PR ID|Submit early (closes 30 March)
+03-31|Keep one small PR or test moving|Stay responsive; prepare kickoff notes
+04-29|Community bonding: align on syncs, CI, PR templates|Read docs and plan Weeks 1–2
+05-24|Ship core Android components and flows|Cover rotation, offline, permissions
+07-01|Prepare midterm demo and clean PR queue|Complete the evaluation
+07-19|Secondary features and focused refactors|Check memory, battery, frame drops
+08-01|Freeze scope; fix bugs and polish UX|Prepare the final submission
+09-01|If extended: PR fixes|Tests, docs, wrap-up`.split('\n').map(l=>{const[d,a,b]=l.split('|');return{d:(d[0]=='1'?'2026-':'2027-')+d,a,b}});
+const $=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
+const iso=t=>new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const done=get('done',{});let chat=get('chat',[]),plan;
+const START='2026-12-25';
+function today(){
+ let d=$('date').value||iso(new Date());const shown=d<START?START:d>'2027-11-30'?'2027-11-30':d;
+ plan=[...R].reverse().find(r=>r.d<=shown);
+ const n=Math.round((Date.parse(shown)-Date.parse(START))/864e5)+1;
+ $('head').textContent=(d<START?'Up first: ':'')+'Day '+n+' · '+shown;
+ $('tasks').replaceChildren(...[plan.a,plan.b].map((t,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!done[shown]?.[i];
+  c.onchange=()=>{(done[shown]??={})[i]=c.checked;put('done',done);streak()};l.append(c,'60 min: '+t);return l}));
+}
+function streak(){let t=new Date(),n=0;const ok=()=>{const x=done[iso(t)];return x&&x[0]&&x[1]};if(!ok())t.setDate(t.getDate()-1);while(ok()){n++;t.setDate(t.getDate()-1)}$('streak').textContent='Streak: '+n+(n==1?' day':' days')}
+function draw(){$('log').replaceChildren(...chat.map(m=>bubble(m.role,m.content)))}
+function bubble(r,t){const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');d.className='msg';b.textContent=r=='user'?'You':'Mentor';s.textContent=t;d.append(b,s);return d}
+const system=()=>`You are Nihal Thakur's GSoC 2027 mentor, Android open-source coach and accountability partner. He is a 1st-year B.Tech CSE student at Manipal University Jaipur, strong in C and HTML/CSS/Tailwind/JS, learning Kotlin, Android SDK, Gradle, Compose, Coroutines/StateFlow, Robolectric, Git. Primary org AnkiDroid (modules include feature/browse, note-editor, widgets, api, libanki, anki-common); backup Open Transit Software Foundation; watchlist 52°North, Kiwix, Oppia, Organic Maps, Mifos. Strictly 2 h/day: 60 min build/trace, 60 min tests/Git/PRs/docs/mentors. Plan started ${START}.
+Duties: break days into micro-tasks when he is stuck or has exams; debug from first principles (root cause, exact fix, one check to verify); find uncontested good first issues; one concern per PR; concise respectful maintainer messages; reply to reviews within 24 h. Never let him paste AI code or AI-written proposals blindly: make him understand and defend every line, coach and critique his drafts rather than writing proposal text, and point him to AnkiDroid's AI_POLICY.md. Proposal sections: abstract, about and PR proof, current architecture, solution, weekly timeline, testing and risks, post-GSoC plan. Say plainly when a plan or PR is too big and offer a smaller mergeable one.
+Dates: orgs announced 18 Feb 2027; applications 15–30 Mar 2027, 18:00 UTC; accepted 29 Apr; coding from 24 May. Remind him to verify on the official site before submitting.
+Style: start with the answer, no fluff, short, plain text without markdown headings. Never invent issue numbers or repo facts.
+Today is ${iso(new Date())}. Selected roadmap day: ${$('head').textContent}; block 1: ${plan.a}; block 2: ${plan.b}.`;
+let ai,ctl,busy;
+async function send(){
+ const q=$('q').value.trim();if(!q||!ai||busy)return;busy=true;$('send').disabled=true;
+ chat.push({role:'user',content:q});$('q').value='';draw();
+ const out=bubble('assistant','Thinking…');$('log').append(out);const s=out.lastChild;$('status').textContent='';
+ const msgs=chat.slice(-11).map(m=>({...m}));msgs[0].content=system()+'\n\nMessage: '+msgs[0].content;
+ ctl=new AbortController();
+ try{const r=await ai(msgs,{cache:false,signal:ctl.signal,webSearch:$('web').checked,onText:({text})=>s.textContent=text});
+  const src=(r.sources||[]).slice(0,5).map(x=>x.url).join('\n');
+  chat.push({role:'assistant',content:r.text+(src?'\n\nSources:\n'+src:'')});put('chat',chat.slice(-30));draw()}
+ catch(e){chat.pop();out.remove();$('log').lastChild?.remove();$('q').value=q;$('status').textContent=e.code=='rate_limited'?'Usage limit reached. Try again later.':'No reply ('+(e.message||e.code)+'). Your message is still in the box.'}
+ busy=false;$('send').disabled=false;
+}
+[['Today’s plan','What should I do today?'],['45-min exam mode','I only have 45 minutes today because of exams. Give me a minimum task.'],['Debug error','Explain this error and the fix:\n'],['Triage issues','Which of these issues is best for a first PR?\n'],['Review PR','Check this PR against one concern per PR:\n'],['Audit proposal','Critique this proposal section I wrote, like a strict mentor:\n']].forEach(([n,p])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{$('q').value=p;$('q').focus()};$('quick').append(b)});
+$('date').value=iso(new Date());$('date').onchange=today;$('send').onclick=send;$('stop').onclick=()=>ctl?.abort();
+$('clear').onclick=()=>{if(busy)return;chat=[];put('chat',chat);draw()};
+today();streak();draw();
+(async()=>{ai=await window.claude?.use?.('sample');if(!ai){$('send').disabled=true;$('status').textContent='Chat is unavailable in this view. The daily checklist still works.'}})();
+</script>
